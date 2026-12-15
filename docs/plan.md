@@ -835,7 +835,7 @@ Created in step 1 at the repo root, before any agent starts, and kept current as
 ## How the build runs (orchestrator + agents)
 
 - **Orchestrator**: this session, Opus 5.5 with effort set to **high** (first action after approval). It splits work, writes each agent's brief, reviews every change, runs the checks, merges, and talks to you.
-- **Executors**: **2–3 Sonnet 5.5 agents on high effort** at a time (Agent tool, `model: "sonnet"`, `effort: "high"`), each in its **own git worktree and branch** (`isolation: "worktree"`), so parallel agents never edit the same checkout. Each brief names the files/directories that agent owns, the plan sections it implements, and what "done" means: `make check` clean and its tests passing.
+- **Executors**: **2–3 Sonnet 5.5 agents on medium effort** at a time (Agent tool, `model: "sonnet"`, `effort: "medium"`), each in its **own git worktree and branch** (`isolation: "worktree"`), so parallel agents never edit the same checkout. Each brief names the files/directories that agent owns, the plan sections it implements, and what "done" means: `make check` clean and its tests passing.
 - **Splitting**: work that others depend on runs alone first (scaffold, shared schema). After that, streams run in parallel with no overlapping files, typically:
   - agent A: backend (models/repo/API/jobs for the feature)
   - agent B: frontend (routes/components/i18n strings for the same feature, against the agreed OpenAPI contract)

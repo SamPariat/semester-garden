@@ -51,6 +51,7 @@ The look is the reference app at `https://claude.ai/artifact/MSoGFG1NTPcd8WBy8dA
 Unit tests for domain and use cases with fakes; integration tests against real MySQL, including raw SQL that must be refused; API tests for permissions and account isolation. Never call live external services in tests.
 
 ## Workflow
+- Executor agents run as Sonnet 5.5 on medium effort (Agent tool: `model: "sonnet"`, `effort: "medium"`), each in its own git worktree and branch.
 - Work only in your worktree and only on the paths your brief gives you. Commit in stages on your branch.
 - Never push, open a PR, merge, or publish anything.
 - Report what changed, the real output of the checks, and anything unfinished or uncertain.
